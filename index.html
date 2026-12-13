@@ -6,6 +6,12 @@
   <meta name="description" content="Karl Enzo Luiz F. Chua's information technology portfolio, projects, and experience.">
   <meta name="theme-color" content="#f5f1e9">
   <title>Karl Enzo Luiz F. Chua — Portfolio</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch { document.documentElement.dataset.theme = 'light'; }
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -14,7 +20,23 @@
       --muted: #68727d;
       --line: #ded8cd;
       --accent: #bc5638;
+      --surface: #fffdf9;
+      --soft: #e9e5dd;
+      --tag-ink: #48535f;
+      --callout: #eee5d8;
       --content: 1120px;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #111820;
+      --ink: #f0eee9;
+      --muted: #a6b0ba;
+      --line: #303b46;
+      --accent: #f08b68;
+      --surface: #1a242d;
+      --soft: #232e38;
+      --tag-ink: #d0d6dc;
+      --callout: #30271f;
     }
 
     * { box-sizing: border-box; }
@@ -48,8 +70,12 @@
       gap: 24px;
     }
     .name-mark { font-size: 15px; font-weight: 650; letter-spacing: -0.02em; text-decoration: none; }
+    .nav-tools { display: flex; align-items: center; gap: 20px; }
     .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: 14px; }
     .nav-links a { text-decoration: none; }
+    .theme-toggle { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle:focus-visible, .zoom-trigger:focus-visible, .zoom-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     main { display: block; }
     .intro { padding-block: 112px 100px; }
     .hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
@@ -65,7 +91,7 @@
     }
     .lead { max-width: 620px; margin-bottom: 28px; color: var(--muted); font-size: 19px; line-height: 1.6; }
     .intro-link { color: var(--accent); font-size: 15px; font-weight: 600; }
-    .hero-shot { margin: 0; overflow: hidden; border: 1px solid #cbd7d1; border-radius: 18px; background: #071018; box-shadow: 0 24px 60px #142a221c; }
+    .hero-shot { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #071018; box-shadow: 0 24px 60px #142a221c; }
     .hero-shot img { display: block; width: 100%; height: auto; }
     .hero-shot figcaption, .shot figcaption { padding: 12px 16px; color: var(--muted); font-size: 12px; }
     .section { padding-block: 68px; border-top: 1px solid var(--line); }
@@ -94,15 +120,16 @@
     .project-tech { margin-top: 20px; }
     .project-tech-label { display: block; margin-bottom: 9px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     .tech-tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .tech-tags span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fffdf9; color: #48535f; font-size: 12px; }
+    .tech-tags span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--tag-ink); font-size: 12px; }
     .project-showcase .project-feature { margin: 0; }
-    .project-carousel { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fffdf9; box-shadow: 0 18px 44px #303a4515; transition: transform .25s ease, box-shadow .25s ease; }
+    .project-carousel { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 18px 44px #303a4515; transition: transform .25s ease, box-shadow .25s ease; }
     .project-carousel:hover { transform: translateY(-4px); box-shadow: 0 24px 54px #303a4520; }
-    .carousel-image { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #e9e5dd; }
+    .zoom-trigger { display: block; width: 100%; padding: 0; border: 0; background: var(--soft); cursor: zoom-in; }
+    .carousel-image { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--soft); }
     .carousel-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; }
     .carousel-caption { margin: 0; color: var(--muted); font-size: 13px; }
     .carousel-controls { display: flex; align-items: center; gap: 10px; }
-    .carousel-button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); font: inherit; font-size: 20px; cursor: pointer; }
+    .carousel-button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font: inherit; font-size: 20px; cursor: pointer; }
     .carousel-button:hover { border-color: var(--accent); color: var(--accent); }
     .carousel-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .carousel-count { min-width: 48px; color: var(--muted); font-size: 13px; text-align: center; }
@@ -110,20 +137,20 @@
     .project-links a { color: var(--accent); font-size: 14px; font-weight: 650; }
     .project-links .link-pending { color: var(--muted); font-size: 13px; }
     .project-story { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
-    .story-card { padding: 15px 17px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf9; transition: transform .2s ease, border-color .2s ease; }
+    .story-card { padding: 15px 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: transform .2s ease, border-color .2s ease; }
     .story-card:hover { transform: translateX(4px); border-color: #c9a594; }
     .story-card h3 { margin-bottom: 8px; font-size: 16px; }
     .story-card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .project-callout { padding: 18px 20px; margin-top: 14px; border-left: 3px solid var(--accent); background: #eee5d8; color: #4d443c; border-radius: 0 12px 12px 0; }
+    .project-callout { padding: 18px 20px; margin-top: 14px; border-left: 3px solid var(--accent); background: var(--callout); color: var(--ink); border-radius: 0 12px 12px 0; }
     .project-callout p { margin: 0; }
     .metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 8px 0 30px; }
-    .metric { padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf9; transition: transform .2s ease, box-shadow .2s ease; }
+    .metric { padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
     .metric:hover { transform: translateY(-3px); box-shadow: 0 10px 22px #303a4510; }
     .metric strong { display: block; color: var(--accent); font-size: 25px; letter-spacing: -.04em; }
     .metric span { color: var(--muted); font-size: 12px; }
     .certificate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .certificate { display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: center; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-    .certificate img { display: block; width: 100%; aspect-ratio: 1.25; object-fit: contain; border-radius: 8px; background: #f0f2f2; }
+    .certificate { display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: center; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .certificate img { display: block; width: 100%; aspect-ratio: 1.25; object-fit: contain; border-radius: 8px; background: var(--soft); }
     .certificate h3 { margin: 0 0 7px; font-size: 16px; line-height: 1.35; }
     .certificate p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
     .certificate a { color: var(--accent); font-size: 13px; font-weight: 650; }
@@ -142,10 +169,16 @@
     .contact-links a { color: var(--accent); font-size: 15px; font-weight: 600; }
     .site-footer { padding-block: 22px 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     .site-footer p { margin: 0; }
+    .image-zoom { width: min(1100px, calc(100% - 32px)); max-width: none; max-height: calc(100% - 32px); padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: 0 28px 90px #0008; }
+    .image-zoom::backdrop { background: #080d12d9; backdrop-filter: blur(5px); }
+    .zoom-close { display: block; margin: 0 0 12px auto; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
+    .zoom-image { display: block; max-width: 100%; max-height: calc(100vh - 110px); margin-inline: auto; object-fit: contain; }
+    .zoom-caption { margin: 12px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
 
     @media (max-width: 650px) {
       .wrap { width: min(var(--content), calc(100% - 36px)); }
       .nav { min-height: 64px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding-block: 12px; }
+      .nav-tools { width: 100%; justify-content: space-between; gap: 12px; }
       .nav-links { width: 100%; gap: 16px; overflow-x: auto; font-size: 13px; }
       .intro { padding-block: 78px 70px; }
       .hero-grid, .project-showcase, .project-story, .certificate-grid { grid-template-columns: 1fr; }
@@ -175,13 +208,16 @@
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="name-mark" href="#top">Karl Chua</a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#certificates">Certificates</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+      <div class="nav-tools">
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">☾ Dark mode</button>
       </div>
     </nav>
   </header>
@@ -230,11 +266,13 @@
               <article class="story-card"><h3>Capstone I · Quality Assurance</h3><p>I checked system behavior and reported issues as part of the QA role.</p></article>
               <article class="story-card"><h3>Capstone II · Development</h3><p>I took over the programming work when the assigned Lead Programmer became unavailable; my recorded role remained QA.</p></article>
             </div>
-            <div class="project-callout"><p><strong>Delivery:</strong> I estimate the system was about 40% complete when I took over, then brought it through to completion.</p></div>
+            <div class="project-callout"><p><strong>Delivery:</strong> I took over the programming work and completed the system while retaining the QA designation recorded by the team.</p></div>
           </div>
           <div class="project-feature">
             <div class="project-carousel" aria-label="SafeDrive project screenshots">
-              <img class="carousel-image" src="assets/capstone/safedrive-browse.png" alt="SafeDrive browse cars screen with search filters and vehicle cards">
+              <button class="zoom-trigger" type="button" aria-label="Enlarge current SafeDrive screenshot">
+                <img class="carousel-image" src="assets/capstone/safedrive-browse.png" alt="SafeDrive browse cars screen with search filters and vehicle cards">
+              </button>
               <div class="carousel-footer">
                 <p class="carousel-caption" aria-live="polite">Rental discovery and listing browse screen</p>
                 <div class="carousel-controls">
@@ -351,8 +389,28 @@
   <footer class="site-footer">
     <div class="wrap"><p>Karl Enzo Luiz F. Chua · Novaliches, Quezon City</p></div>
   </footer>
+  <dialog class="image-zoom" aria-label="Expanded SafeDrive screenshot">
+    <button class="zoom-close" type="button">Close ✕</button>
+    <img class="zoom-image" src="" alt="">
+    <p class="zoom-caption"></p>
+  </dialog>
   <script>
     (() => {
+      const root = document.documentElement;
+      const themeToggle = document.querySelector('#theme-toggle');
+      const updateThemeButton = () => {
+        const isDark = root.dataset.theme === 'dark';
+        themeToggle.textContent = isDark ? '☀ Light mode' : '☾ Dark mode';
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        document.querySelector('meta[name="theme-color"]').content = isDark ? '#111820' : '#f5f1e9';
+      };
+      updateThemeButton();
+      themeToggle.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch {}
+        updateThemeButton();
+      });
+
       const slides = [
         { src: 'assets/capstone/safedrive-browse.png', alt: 'SafeDrive browse cars screen with search filters and vehicle cards', caption: 'Rental discovery and listing browse screen' },
         { src: 'assets/capstone/safedrive-admin.png', alt: 'SafeDrive administrator work center dashboard', caption: 'Administrative review and operations dashboard' },
@@ -362,16 +420,29 @@
       const caption = document.querySelector('.carousel-caption');
       const count = document.querySelector('.carousel-count');
       const carousel = document.querySelector('.project-carousel');
+      const zoom = document.querySelector('.image-zoom');
+      const zoomImage = document.querySelector('.zoom-image');
+      const zoomCaption = document.querySelector('.zoom-caption');
       let active = 0;
       carousel.addEventListener('click', (event) => {
         const button = event.target.closest('[data-direction]');
-        if (!button) return;
-        active = (active + Number(button.dataset.direction) + slides.length) % slides.length;
-        image.src = slides[active].src;
-        image.alt = slides[active].alt;
-        caption.textContent = slides[active].caption;
-        count.textContent = `${active + 1} / ${slides.length}`;
+        if (button) {
+          active = (active + Number(button.dataset.direction) + slides.length) % slides.length;
+          image.src = slides[active].src;
+          image.alt = slides[active].alt;
+          caption.textContent = slides[active].caption;
+          count.textContent = `${active + 1} / ${slides.length}`;
+          return;
+        }
+        if (event.target.closest('.zoom-trigger')) {
+          zoomImage.src = image.src;
+          zoomImage.alt = image.alt;
+          zoomCaption.textContent = caption.textContent;
+          zoom.showModal();
+        }
       });
+      document.querySelector('.zoom-close').addEventListener('click', () => zoom.close());
+      zoom.addEventListener('click', (event) => { if (event.target === zoom) zoom.close(); });
     })();
   </script>
 </body>
