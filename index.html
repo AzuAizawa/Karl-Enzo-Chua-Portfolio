@@ -61,7 +61,7 @@
     }
     .skip-link:focus { top: 12px; }
     .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
-    .site-header { border-bottom: 1px solid var(--line); }
+    .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(16px); }
     .nav {
       min-height: 72px;
       display: flex;
@@ -77,7 +77,8 @@
     .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
     .theme-toggle:focus-visible, .zoom-trigger:focus-visible, .zoom-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     main { display: block; }
-    .intro { padding-block: 112px 100px; }
+    .intro { position: relative; isolation: isolate; padding-block: 112px 100px; }
+    .intro::before { position: absolute; z-index: -1; top: 35px; right: -90px; width: 430px; height: 430px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%); content: ""; pointer-events: none; }
     .hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
     .eyebrow { margin: 0 0 20px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
     h1, h2, h3, p { margin-top: 0; }
@@ -90,7 +91,11 @@
       font-weight: 620;
     }
     .lead { max-width: 620px; margin-bottom: 28px; color: var(--muted); font-size: 19px; line-height: 1.6; }
-    .intro-link { color: var(--accent); font-size: 15px; font-weight: 600; }
+    .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+    .intro-link { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 14px; font-weight: 650; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
+    .intro-link:hover { transform: translateY(-2px); background: var(--accent); color: #fff; }
+    .intro-link.secondary { border-color: var(--line); color: var(--ink); }
+    .intro-link.secondary:hover { border-color: var(--accent); }
     .hero-shot { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #071018; box-shadow: 0 24px 60px #142a221c; }
     .hero-shot img { display: block; width: 100%; height: auto; }
     .hero-shot figcaption, .shot figcaption { padding: 12px 16px; color: var(--muted); font-size: 12px; }
@@ -148,13 +153,14 @@
     .metric:hover { transform: translateY(-3px); box-shadow: 0 10px 22px #303a4510; }
     .metric strong { display: block; color: var(--accent); font-size: 25px; letter-spacing: -.04em; }
     .metric span { color: var(--muted); font-size: 12px; }
-    .certificate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .certificate-grid { display: grid; grid-template-columns: minmax(0, 760px); gap: 18px; }
     .certificate { display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: center; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
     .certificate img { display: block; width: 100%; aspect-ratio: 1.25; object-fit: contain; border-radius: 8px; background: var(--soft); }
     .certificate h3 { margin: 0 0 7px; font-size: 16px; line-height: 1.35; }
     .certificate p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
     .certificate a { color: var(--accent); font-size: 13px; font-weight: 650; }
-    .skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .skill-group { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
     .skill-group h3 { margin-bottom: 8px; font-size: 15px; font-weight: 620; }
     .skill-group p { margin-bottom: 0; color: var(--muted); font-size: 15px; }
     .history { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
@@ -229,7 +235,10 @@
       <p class="eyebrow">BS in Information Technology · STI College Novaliches</p>
       <h1 id="page-title">Karl Enzo Luiz F. Chua</h1>
       <p class="lead">I build and improve web systems, with a focus on quality, secure workflows, and getting useful software across the finish line.</p>
-      <a class="intro-link" href="#projects">Explore selected work ↓</a>
+      <div class="intro-actions">
+        <a class="intro-link" href="#projects">Explore selected work ↓</a>
+        <a class="intro-link secondary" href="mailto:kelchua360@gmail.com">Get in touch ↗</a>
+      </div>
        </div>
        <figure class="hero-shot"><img src="assets/capstone/safedrive-home.png" alt="SafeDrive car rental platform landing page showing its verification and rental safeguards"><figcaption>SafeDrive · peer-to-peer car rental platform</figcaption></figure>
       </div>
@@ -259,7 +268,7 @@
               <p>SafeDrive brings renters and car owners into one platform for identity review, compliant listings, booking, payment, vehicle handover records, and post-trip feedback.</p>
               <div class="project-tech">
                 <span class="project-tech-label">Built with</span>
-                <div class="tech-tags"><span>React</span><span>TypeScript</span><span>Supabase</span><span>Vercel</span><span>PayMongo</span></div>
+                <div class="tech-tags"><span>React</span><span>TypeScript</span><span>Supabase</span><span>PayMongo</span></div>
               </div>
             </article>
             <div class="project-story">
@@ -288,27 +297,12 @@
           </div>
         </div>
         <div class="metrics" aria-label="SafeDrive project evaluation"><div class="metric"><strong>103</strong><span>end-user evaluation respondents</span></div><div class="metric"><strong>5</strong><span>IT experts in software quality review</span></div><div class="metric"><strong>3.57 / 3.81</strong><span>TAM / ISO 25010 grand means reported in the study</span></div></div>
-        <article class="project">
-          <p class="project-type">Cloud coursework · 2026</p>
-          <div>
-            <h3>AWS Cloud &amp; IAM Labs</h3>
-            <p>Coursework exploring least-privilege IAM policies, serverless functions, cloud storage, and compliance checks.</p>
-          </div>
-        </article>
-        <article class="project">
-          <p class="project-type">Security coursework · 2026</p>
-          <div>
-            <h3>Network Forensics &amp; App Auditing</h3>
-            <p>Coursework in HTTP traffic inspection, PCAP analysis, and security review of Android applications.</p>
-          </div>
-        </article>
       </div>
     </section>
 
     <section class="section" id="certificates" aria-labelledby="certificates-title">
       <div class="section-head"><p class="section-label">03 / Credentials</p><h2 id="certificates-title">Certificates &amp; training</h2></div>
       <div class="certificate-grid">
-        <article class="certificate"><img src="assets/certificates/aws-academy-cloud-foundations.png" alt="AWS Academy certificate for Cloud Foundations training"><div><h3>AWS Academy Graduate · Cloud Foundations</h3><p>20 hours · Issued 2026</p><a href="https://www.credly.com/go/KFpZv7Q8" target="_blank" rel="noopener noreferrer">Verify digital badge ↗</a><br><a href="assets/certificates/aws-academy-cloud-foundations.pdf" target="_blank">View certificate PDF ↗</a></div></article>
         <article class="certificate"><img src="assets/certificates/sap-s4hana-global-bike.png" alt="STI College and SAP University Alliances certificate of participation"><div><h3>S/4HANA with Global Bike</h3><p>SD, MM, PP, FI, CO modules · January–June 2025</p><a href="assets/certificates/sap-s4hana-global-bike.pdf" target="_blank">View certificate PDF ↗</a></div></article>
       </div>
     </section>
@@ -325,7 +319,7 @@
         </div>
         <div class="skill-group">
           <h3>Data, cloud &amp; security</h3>
-          <p>PostgreSQL, Supabase, SQL Server, AWS, Vercel, Burp Suite, PCAP analysis</p>
+          <p>PostgreSQL, Supabase, SQL Server, PayMongo</p>
         </div>
         <div class="skill-group">
           <h3>Productivity</h3>
